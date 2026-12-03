@@ -33,6 +33,7 @@ import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent
 import org.bukkit.event.player.PlayerKickEvent
+import org.bukkit.event.player.PlayerLoginEvent
 import org.bukkit.event.player.PlayerTeleportEvent
 import java.io.File
 import java.util.*
@@ -110,6 +111,9 @@ class FakePlayerManagerImpl : FakePlayerManager, PluginComponent, Listener {
         val spawned = fakePlayer.player.teleportAsync(spawnLocation).await()
         withContext(fakePlayer.dispatcher) {
             if (spawned) {
+                //LuckPerms通过PlayerLoginEvent注入自定义Permissible
+                @Suppress("UnstableApiUsage")
+                PlayerLoginEvent(fakePlayer.player, address.hostName, address).callEvent()
                 fakePlayer.ticking = true
                 fakePlayer.settings.sync(fakePlayer.settings)
                 fakePlayer.nms.resendPossiblyDesyncedEntityData(plugin.server.onlinePlayers)
