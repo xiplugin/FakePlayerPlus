@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.2.4](https://github.com/xiplugin/FakePlayerPlus/compare/v2.2.3...v2.2.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* only resend entity data to players in the same world to prevent fake player ghosting caused by unnecessary packets ([918b353](https://github.com/xiplugin/FakePlayerPlus/commit/918b353e0d12f461dda3d6e80224aba164c930c8))
+* prevent fake players from remaining invulnerable after their first death when the death action is set to RESPAWN ([1571411](https://github.com/xiplugin/FakePlayerPlus/commit/1571411d7269c625bdf1233ecf57360e904999b8))
+* separate /fp tppos from fakeplayer.basic and use dedicated fakeplayer.tppos permission ([0fa6a7b](https://github.com/xiplugin/FakePlayerPlus/commit/0fa6a7be0867001de40ea89a7e56595a114cc75f))
+* trigger PlayerLoginEvent to inject LuckPerms permissions for fakeplayers ([e54a09d](https://github.com/xiplugin/FakePlayerPlus/commit/e54a09dd91174364fd4065739c30b83f6245891e))
+
 ## [2.2.3](https://github.com/xiplugin/FakePlayerPlus/compare/v2.2.2...v2.2.3) (2026-11-02)
 
 
