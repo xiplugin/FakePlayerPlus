@@ -22,6 +22,7 @@ enum class Permission(val value: String) {
     INVSEE("fakeplayer.invsee"),
     ENDER_CHEST("fakeplayer.enderchest"),
     TP("fakeplayer.tp"),
+    TPPOS("fakeplayer.tppos"),
     EXPME("fakeplayer.expme"),
     SKIN("fakeplayer.skin"),
     CMD("fakeplayer.command"),
