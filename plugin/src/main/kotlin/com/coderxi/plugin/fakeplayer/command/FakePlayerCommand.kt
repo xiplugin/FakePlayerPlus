@@ -250,7 +250,7 @@ class FakePlayerCommand : PluginComponent {
     }
 
     @Subcommand("tppos")
-    @Permission(TP)
+    @Permission(TPPOS)
     @HelpLine("fakeplayer.help.cmd.tppos")
     fun CommandSender.tppos(@Named("location") location: Location, @Select fakePlayer: FakePlayer) {
         fakePlayer.player.teleportAsync(location, Sound.ENTITY_ENDERMAN_TELEPORT)

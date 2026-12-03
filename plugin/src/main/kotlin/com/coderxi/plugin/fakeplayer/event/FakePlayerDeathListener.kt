@@ -37,7 +37,7 @@ class FakePlayerDeathListener: PluginComponent, Listener {
                 fakePlayer.player.scheduler.execute(plugin, { fakePlayer.quit() }, null, 1)
             }
             RESPAWN -> {
-                fakePlayer.nms.respawn()
+                plugin.server.globalRegionScheduler.runDelayed(plugin, { fakePlayer.nms.respawn() }, 1)
             }
             RESPAWN_BACK -> {
                 fakePlayer.player.location.dispatcher.launch {

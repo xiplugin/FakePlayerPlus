@@ -117,7 +117,13 @@ open class NMSServerPlayerImpl(override val player: Player) : NMSServerPlayer {
     override fun resetLastActionTime() = handle.resetLastActionTime()
 
     override fun resendPossiblyDesyncedEntityData(targets: Collection<Player>) {
-        targets.forEach { handle.resendPossiblyDesyncedEntityData((it as CraftPlayer).handle) }
+        val entityLevel = handle.level()
+        targets.forEach { target ->
+            val targetHandle = (target as CraftPlayer).handle
+            if (targetHandle.level() === entityLevel) {
+                handle.resendPossiblyDesyncedEntityData(targetHandle)
+            }
+        }
     }
 
     private val playerTeam by lazy { PlayerTeam(dummyScoreboard, "${plugin.name}_${player.uniqueId}").apply { players.add(player.name) } }
