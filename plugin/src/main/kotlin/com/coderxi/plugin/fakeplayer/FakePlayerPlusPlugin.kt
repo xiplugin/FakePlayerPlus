@@ -40,6 +40,7 @@ import org.bukkit.plugin.java.JavaPlugin
 import org.sql2o.Sql2o
 import revxrsal.commands.Lamp
 import revxrsal.commands.bukkit.BukkitLamp
+import revxrsal.commands.bukkit.BukkitLampConfig
 import revxrsal.commands.bukkit.actor.BukkitCommandActor
 import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
@@ -116,7 +117,13 @@ class FakePlayerPlusPlugin: FakePlayerPlusPluginApi, JavaPlugin() {
                 setModeSuggestParameters(mode.key, mode.suggestParameters)
             }
         }
-        lamp = BukkitLamp.builder(this)
+        // Minecraft 26.4 removed ArgumentTypeInfos: its argument classes no longer implement Brigadier's
+        // ArgumentType, so Lamp's Brigadier integration fails to load there. Fall back to plain Bukkit
+        // commands and tab completion until Lamp supports it (Revxrsal/Lamp#168).
+        val lampConfig = BukkitLampConfig.builder<BukkitCommandActor>(this)
+            .disableBrigadier(!classExists("net.minecraft.commands.synchronization.ArgumentTypeInfos"))
+            .build()
+        lamp = BukkitLamp.builder(lampConfig)
             .permissionFactory(PluginCommandPermissionFactory())
             .annotationReplacer(Select::class.java, SelectReplacer())
             .dependency(FakePlayerManager::class.java,fakePlayerManager)
@@ -136,6 +143,9 @@ class FakePlayerPlusPlugin: FakePlayerPlusPluginApi, JavaPlugin() {
             updateChecker = UpdateChecker("fakeplayerplus", pluginMeta.version)
         }
     }
+
+    private fun classExists(name: String): Boolean =
+        runCatching { Class.forName(name, false, javaClass.classLoader) }.isSuccess
 
     fun <T : OkaeriConfig> loadConfig(name: String, clazz: KClass<T>): T = ConfigManager.create(clazz.java).apply {
         configure { opt ->
