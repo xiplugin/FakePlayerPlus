@@ -113,7 +113,7 @@ class FakePlayerManagerImpl : FakePlayerManager, PluginComponent, Listener {
             if (spawned) {
                 //LuckPerms通过PlayerLoginEvent注入自定义Permissible
                 @Suppress("UnstableApiUsage")
-                PlayerLoginEvent(fakePlayer.player, address.hostName, address).callEvent()
+                PlayerLoginEvent(fakePlayer.player, address.hostAddress, address).callEvent()
                 fakePlayer.ticking = true
                 fakePlayer.settings.sync(fakePlayer.settings)
                 fakePlayer.nms.resendPossiblyDesyncedEntityData(plugin.server.onlinePlayers)
