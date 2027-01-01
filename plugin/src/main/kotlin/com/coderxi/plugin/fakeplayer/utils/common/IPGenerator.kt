@@ -14,7 +14,8 @@ object IPGenerator {
         val p2 = (ip shr 16) and 0xff
         val p3 = (ip shr 8) and 0xff
         val p4 = ip and 0xff
-        return InetAddress.getByAddress(byteArrayOf(127, p2.toByte(), p3.toByte(), p4.toByte()))
+        val host = "127.$p2.$p3.$p4"
+        return InetAddress.getByAddress(host, byteArrayOf(127, p2.toByte(), p3.toByte(), p4.toByte()))
     }
 
 }
